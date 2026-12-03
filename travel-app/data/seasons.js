@@ -1,0 +1,38 @@
+export const seasons = {
+  autumn: {
+    name: "Autumn",
+    tagline: "Slow walks and falling leaves",
+    image: "/images/hero1.jpg",
+    music: "/audio/autumn.mp3",
+    effect: "leaves",
+    bg: "orange",
+    accent: "#B5651D",
+  },
+  winter: {
+    name: "Winter",
+    tagline: "Quiet snow and warm corners",
+    image: "/images/winter.jpg",
+    music: "/audio/autumn.mp3",
+    effect: "snow",
+    bg: "#EEF3F7",
+    accent: "#78909C",
+  },
+  spring: {
+    name: "Spring",
+    tagline: "Soft light and new blossoms",
+    image: "/images/spring.jpg",
+    music: "/audio/spring.mp3",
+    effect: "petals",
+    bg: "#F6F1F3",
+    accent: "#C98BA0",
+  },
+  summer: {
+    name: "Summer",
+    tagline: "Long days by still water",
+    image: "/images/summer.jpg",
+    music: "/audio/summer.mp3",
+    effect: "none",
+    bg: "#F5F4E8",
+    accent: "#81C784",
+  },
+};

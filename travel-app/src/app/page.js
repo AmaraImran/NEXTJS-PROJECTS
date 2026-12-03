@@ -8,6 +8,7 @@ import Spotlight from "../../components/Spotlight";
 import Footer from "@/components/Footer";
 import Newsletter from "@/components/Newsletter";
 import {destinations} from "@/data/destinations";
+import SeasonPicker from "@/components/SeasonPicker";
 import { guides } from "@/data/guides";
 export default function Home() {
   return (
@@ -15,6 +16,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <SectionHeader label="Country of Calm" title="Tranquil Destinations" />
+      <SectionHeader label="Pick a mood" title="Choose Your Season" />
+       <SeasonPicker />
       <DestinationSlider destinations={destinations} />
       <SplitBanner />
       <GuideSlider guides={guides} />
