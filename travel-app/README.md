@@ -1,5 +1,15 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Accounts and access
+
+Authentication requires `MONGODB_URI` and a private `JWT_SECRET` in `.env`. Generate a secret with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Registration creates and signs in a standard user. To grant admin access, update that user's `role` to `admin` in MongoDB using a trusted database client. The public registration form does not accept a role. Admins see the destination creation link; admin pages and destination creation are also checked on the server.
+
 ## Getting Started
 
 First, run the development server:
