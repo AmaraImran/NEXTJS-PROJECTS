@@ -7,10 +7,20 @@ import BookingCard from "@/components/BookingCard";
 import SectionHeader from "@/components/SectionHeader";
 import DestinationSlider from "@/components/DestinationSlider";
 import { destinations } from "@/data/destinations";
+import { connectDB } from "@/lib/mongodb";
+import Destination from "@/models/Destination";
 
 export default async function DestinationPage({ params }) {
   const { id } = await params;
-  const d = destinations.find((x) => String(x.id) === id);
+  let d;
+
+  if (/^[a-f\d]{24}$/i.test(id)) {
+    await connectDB();
+    d = await Destination.findById(id).lean();
+  } else {
+    d = destinations.find((destination) => String(destination.id) === id);
+  }
+
   if (!d) notFound();
 
   const images = d.gallery ?? [d.image];

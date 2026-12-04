@@ -11,8 +11,8 @@ export const seasons = {
   winter: {
     name: "Winter",
     tagline: "Quiet snow and warm corners",
-    image: "/images/winter.jpg",
-    music: "/audio/autumn.mp3",
+    image: "/images/imgD.jpg",
+    music: "/audio/winter.mp3",
     effect: "snow",
     bg: "#EEF3F7",
     accent: "#78909C",
@@ -29,7 +29,7 @@ export const seasons = {
   summer: {
     name: "Summer",
     tagline: "Long days by still water",
-    image: "/images/summer.jpg",
+    image: "/images/hero4.jpg",
     music: "/audio/summer.mp3",
     effect: "none",
     bg: "#F5F4E8",

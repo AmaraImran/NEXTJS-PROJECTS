@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 export default function DestinationCard({ destination }) {
+  const destinationId = destination._id || destination.id;
+
   return (
-    <Link href={`/destinations/${destination.id}`} className="w-[min(85vw,360px)] shrink-0 snap-start">
+    <Link href={`/destinations/${destinationId}`} className="w-[min(85vw,360px)] shrink-0 snap-start">
       <div className="overflow-hidden rounded-2xl bg-[#F7F4EF] shadow-md transition-shadow hover:shadow-lg">
         <div
           className="h-52 bg-cover bg-center sm:h-64"

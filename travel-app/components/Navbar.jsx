@@ -1,13 +1,55 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function Navbar({ dark = false }) {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [user, setUser] = useState(null);
+  const [authLoaded, setAuthLoaded] = useState(false);
+  const [authError, setAuthError] = useState("");
   const text = dark ? "text-[#6B5E51]" : "text-[#F7F4EF]";
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadUser() {
+      try {
+        const response = await fetch("/api/user", { cache: "no-store" });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to load account.");
+        if (active) setUser(data.user);
+      } catch {
+        if (active) setAuthError("Unable to load account details.");
+      } finally {
+        if (active) setAuthLoaded(true);
+      }
+    }
+
+    loadUser();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function signOut() {
+    setAuthError("");
+
+    try {
+      const response = await fetch("/api/auth/logout", { method: "POST" });
+      if (!response.ok) throw new Error("Unable to sign out.");
+      setUser(null);
+      closeMenu();
+      router.push("/");
+      router.refresh();
+    } catch {
+      setAuthError("Unable to sign out. Please try again.");
+    }
+  }
 
   return (
     <nav
@@ -23,7 +65,7 @@ export default function Navbar({ dark = false }) {
 
       <div className={`hidden items-center gap-6 text-sm md:flex ${text}`}>
         <Link href="/" className="transition-opacity hover:opacity-70">
-          Homess
+          Home
         </Link>
         <Link href="/explore" className="transition-opacity hover:opacity-70">
           Explore
@@ -38,12 +80,41 @@ export default function Navbar({ dark = false }) {
         <Link href="/seasons/summer">Summer</Link>
       </div>
 
-      <Link
-        href="/login"
-        className="hidden rounded-full bg-[#6B5E51] px-4 py-2 text-sm text-[#F7F4EF] transition-colors hover:bg-[#574b40] md:inline-flex"
-      >
-        Sign in
-      </Link>
+      {authLoaded && (
+        <div className={`hidden items-center gap-3 text-sm md:flex ${text}`}>
+          {user ? (
+            <>
+              <span>Hi, {user.name}</span>
+              {user.role === "admin" && (
+                <Link
+                  href="/admin/new"
+                  className="rounded-full bg-[#81C784] px-4 py-2 text-[#F7F4EF]"
+                >
+                  Add destination
+                </Link>
+              )}
+              <button type="button" onClick={signOut} className="underline">
+                Log out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/signup"
+                className="transition-opacity hover:opacity-70"
+              >
+                Sign up
+              </Link>
+              <Link
+                href="/login"
+                className="rounded-full bg-[#6B5E51] px-4 py-2 text-[#F7F4EF] transition-colors hover:bg-[#574b40]"
+              >
+                Sign in
+              </Link>
+            </>
+          )}
+        </div>
+      )}
 
       <button
         type="button"
@@ -79,7 +150,7 @@ export default function Navbar({ dark = false }) {
             onClick={closeMenu}
             className="rounded-xl px-4 py-3 text-sm hover:bg-black/5"
           >
-            Homme
+            Home
           </Link>
           <Link
             href="/explore"
@@ -102,14 +173,52 @@ export default function Navbar({ dark = false }) {
           >
             Seasons
           </Link>
-          <Link
-            href="/login"
-            onClick={closeMenu}
-            className="mt-1 rounded-xl bg-[#6B5E51] px-4 py-3 text-center text-sm text-[#F7F4EF]"
-          >
-            Sign in
-          </Link>
+          {user?.role === "admin" && (
+            <Link
+              href="/admin/new"
+              onClick={closeMenu}
+              className="rounded-xl px-4 py-3 text-sm hover:bg-black/5"
+            >
+              Add destination
+            </Link>
+          )}
+          {authLoaded && (
+            user ? (
+              <>
+                <p className="px-4 py-2 text-sm">Signed in as {user.name}</p>
+                <button
+                  type="button"
+                  onClick={signOut}
+                  className="rounded-xl px-4 py-3 text-left text-sm hover:bg-black/5"
+                >
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/signup"
+                  onClick={closeMenu}
+                  className="rounded-xl px-4 py-3 text-sm hover:bg-black/5"
+                >
+                  Sign up
+                </Link>
+                <Link
+                  href="/login"
+                  onClick={closeMenu}
+                  className="mt-1 rounded-xl bg-[#6B5E51] px-4 py-3 text-center text-sm text-[#F7F4EF]"
+                >
+                  Sign in
+                </Link>
+              </>
+            )
+          )}
         </div>
+      )}
+      {authError && (
+        <p role="alert" className="absolute right-4 top-full rounded-lg bg-white px-3 py-2 text-sm text-red-700 shadow">
+          {authError}
+        </p>
       )}
     </nav>
   );
